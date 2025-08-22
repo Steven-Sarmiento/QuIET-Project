@@ -1,4 +1,4 @@
-# steven.sarmiento-project
+# QuIET-Project: Quantum Ising Energy Testbed Project
 
 
 
@@ -15,7 +15,7 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://gitlab.com/steven.sarmiento-group/steven.sarmiento-project.git
+git remote add origin https://gitlab.com/Quantum-Mechanics-Projects/QuIET-Project.git
 git branch -M main
 git push -uf origin main
 ```
