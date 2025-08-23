@@ -163,4 +163,4 @@ class IsingSystem:
         # 7. Buscamos el eigenvalor real más cercano al que medimos
         closest_eigenvalue = min(all_eigenvalues, key=lambda x: min(abs(x - estimated_eigenvalue), abs(x + estimated_eigenvalue)))
         
-        return closest_eigenvalue
+        return closest_eigenvalue, full_circuit
