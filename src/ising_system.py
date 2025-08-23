@@ -3,6 +3,13 @@
 import pandas as pd
 import random
 import numpy as np
+from scipy.linalg import expm
+from qiskit import QuantumCircuit
+from qiskit.circuit.library import PhaseEstimation
+from qiskit_aer.primitives import Sampler
+from qiskit.quantum_info import Operator
+
+
 
 class IsingSystem:
     """
@@ -23,7 +30,7 @@ class IsingSystem:
         self.n_spins = n_spins
         self.j = j
         self.g = g
-        self.hamiltonian_matrix = None
+        self.hamiltonian_matrix = self._create_hamiltonian()
         print(f"Sistema Ising de {n_spins} espines inicializado (J={j}, g={g}).")
 
     def _create_hamiltonian(self) -> np.ndarray:
@@ -58,10 +65,19 @@ class IsingSystem:
     def solve_exact(self) -> float:
         """
         Resuelve el sistema encontrando el eigenvalor más pequeño del Hamiltoniano.
+        La matriz del Hamiltoniano se crea solo si no ha sido calculada antes
+        para evitar errores de memoria con sistemas grandes.
         """
+        # --- Carga "Perezosa" (Lazy Loading) ---
+        # Solo si la matriz no existe, la creamos.
+        if self.hamiltonian_matrix is None:
+            print("Creando la matriz del Hamiltoniano (esto puede usar mucha memoria para N > 15)...")
+            self.hamiltonian_matrix = self._create_hamiltonian()
+        
+        # El resto del cálculo es el mismo
         eigenvalues = np.linalg.eigvalsh(self.hamiltonian_matrix)
         ground_state_energy = np.min(eigenvalues)
-        return ground_state_energy 
+        return ground_state_energy
     
     def solve_monte_carlo(self, steps: int, temperature: float) -> pd.DataFrame:
         """
@@ -101,3 +117,50 @@ class IsingSystem:
 
         # 6. Convierte la historia en un DataFrame de Pandas
         return pd.DataFrame(history)
+    
+    def solve_qpe(self, num_evaluation_qubits: int) -> float:
+        """
+        Calcula la energía del estado fundamental usando el circuito QPE y el Sampler de Qiskit.
+        """
+        if self.hamiltonian_matrix is None:
+            print("Creando la matriz del Hamiltoniano para QPE...")
+            self.hamiltonian_matrix = self._create_hamiltonian()
+        
+        # 1. Creamos la matriz unitaria U = exp(i * H) usando SciPy.
+        unitary_matrix = expm(1j * self.hamiltonian_matrix)
+        
+        # 2. Creamos un circuito cuántico que contiene únicamente nuestra matriz unitaria.
+        # Esta es la forma moderna de pasar una unitaria a otros algoritmos.
+        unitary_circuit = QuantumCircuit(self.n_spins)
+        unitary_circuit.unitary(unitary_matrix, range(self.n_spins))
+
+        # 3. Creamos el circuito de Estimación de Fase, pasándole el circuito unitario.
+        qpe_circuit = PhaseEstimation(
+            num_evaluation_qubits=num_evaluation_qubits, 
+            unitary=unitary_circuit
+        )
+
+        # 4. Preparamos un estado inicial |psi>
+        initial_state = QuantumCircuit(self.n_spins)
+        initial_state.h(range(self.n_spins))
+
+        # Unimos el estado inicial y la plantilla QPE de la forma correcta
+        full_circuit = qpe_circuit.compose(initial_state, qubits=range(num_evaluation_qubits, qpe_circuit.num_qubits), inplace=False)
+        full_circuit.measure_all()
+
+        # 5. Usamos el 'Sampler' de qiskit-aer para ejecutar el circuito
+        sampler = Sampler()
+        job = sampler.run(full_circuit, shots=4096)
+        result = job.result()
+        
+        # 6. Procesamos el resultado
+        binary_string = max(result.quasi_dists[0], key=result.quasi_dists[0].get)
+        phase_decimal = binary_string / (2**num_evaluation_qubits)
+        estimated_eigenvalue = phase_decimal * 2 * np.pi
+        
+        all_eigenvalues = np.linalg.eigvalsh(self.hamiltonian_matrix)
+        
+        # 7. Buscamos el eigenvalor real más cercano al que medimos
+        closest_eigenvalue = min(all_eigenvalues, key=lambda x: min(abs(x - estimated_eigenvalue), abs(x + estimated_eigenvalue)))
+        
+        return closest_eigenvalue
