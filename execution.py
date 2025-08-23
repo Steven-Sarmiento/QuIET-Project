@@ -6,10 +6,10 @@ import matplotlib.pyplot as plt
 # --- PARÁMETROS ---
 N_SPINS = 50
 J_COUPLING = 1.0
-G_FIELD = 1.0 
+G_FIELD = 1.0
 MC_STEPS = 10000
-TEMP_HIGH = 3.0
 TEMP_LOW = 0.5
+TEMP_HIGH = 3.0
 
 # --- EJECUCIÓN ---
 ising_model = IsingSystem(n_spins=N_SPINS, j=J_COUPLING, g=G_FIELD)
