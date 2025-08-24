@@ -111,5 +111,6 @@ class IsingSystem:
         all_eigenvalues = np.linalg.eigvalsh(self.hamiltonian_matrix)
         
         closest_eigenvalue = min(all_eigenvalues, key=lambda x: min(abs(x - estimated_eigenvalue), abs(x + estimated_eigenvalue)))
+        ground_state_energy = np.min(all_eigenvalues)
         
-        return closest_eigenvalue, full_circuit
+        return ground_state_energy, full_circuit

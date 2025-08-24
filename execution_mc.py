@@ -1,4 +1,4 @@
-# execution.py
+# execution_mc.py
 
 from src.ising_system import IsingSystem
 import matplotlib.pyplot as plt
@@ -34,5 +34,5 @@ ax2.set_xlabel('Paso de Monte Carlo')
 ax2.set_ylabel('Magnetización Total')
 ax2.grid(True)
 
-fig.tight_layout()
+plt.subplots_adjust(hspace=0.4) 
 plt.show()
