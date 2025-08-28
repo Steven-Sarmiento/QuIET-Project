@@ -1,48 +1,75 @@
-# compare_results.py
+# =================================================================
+# compare_results.py (Final Optimized Version)
+# Realiza un análisis cuantitativo manual de un resultado experimental
+# específico (bitstring) y lo compara con el valor teórico exacto.
+# =================================================================
 
+# --- 1. LIBRERÍAS ---
 from src.ising_system import IsingSystem
 import numpy as np
 
-# --- PARÁMETROS DEL EXPERIMENTO (deben ser los mismos que usaste) ---
-N_SPINS = 2
-J_COUPLING = 1.0
-G_FIELD = 1.0
-QPE_QUBITS = 4
+# --- 2. SCRIPT PRINCIPAL ---
+def main():
+    """Flujo de ejecución principal del script de análisis."""
+    # --- PARÁMETROS DEL SISTEMA ---
+    N_SPINS = 2
+    J_COUPLING = 1.0
+    G_FIELD = 1.0
+    QPE_QUBITS = 4
 
-# --- RESULTADO DEL HARDWARE REAL ---
-# Esta es la cadena de bits de la barra más alta de tu último gráfico.
-# Tomamos los 4 bits de evaluación de energía ('0111') del resultado total '110111'.
-most_probable_bitstring = '0111' 
+    # --- RESULTADO EXPERIMENTAL A ANALIZAR ---
+    # Este es el valor que obtuviste de la ejecución en hardware real.
+    # Cámbialo para analizar diferentes resultados.
+    most_probable_bitstring = '0100' 
 
-# --------------------------------------------------------------------
-# -------------------- INICIO DEL ANÁLISIS ---------------------------
-# --------------------------------------------------------------------
+    # --- PASO 1: INICIALIZAR EL SISTEMA TEÓRICO ---
+    # Al crear el modelo, se calculan todos los parámetros teóricos necesarios.
+    print("--- PASO 1: CALCULANDO VALORES TEÓRICOS DE REFERENCIA ---")
+    ising_model = IsingSystem(n_spins=N_SPINS, j=J_COUPLING, g=G_FIELD)
+    # Es necesario llamar a `build_qpe_circuit` para que se calcule el `t_evolution` correcto.
+    ising_model.build_qpe_circuit(num_evaluation_qubits=QPE_QUBITS)
+    exact_energy = ising_model.solve_exact()
+    t_evolution = ising_model.t_evolution
+    print(f"   Energía exacta: {exact_energy:.6f}")
+    print(f"   Tiempo de evolución 't' consistente: {t_evolution:.4f}")
 
-# 1. OBTENER LA ENERGÍA TEÓRICA EXACTA
-ising_model = IsingSystem(n_spins=N_SPINS, j=J_COUPLING, g=G_FIELD)
-exact_energy = ising_model.solve_exact()
+    # --- PASO 2: ANÁLISIS DEL RESULTADO EXPERIMENTAL ---
+    print("\n--- PASO 2: ANALIZANDO EL RESULTADO DEL HARDWARE ---")
+    # Se convierte el bitstring medido en un valor de energía.
+    phase_decimal = int(most_probable_bitstring, 2)
+    phi_raw = phase_decimal / (2 ** QPE_QUBITS)
+    phi_corrected = ((phi_raw + 0.5) % 1) - 0.5
+    experimental_energy = (2 * np.pi * phi_corrected) / t_evolution
+    print(f"   Bitstring medido: '{most_probable_bitstring}' → Fase corregida: {phi_corrected:.4f}")
+    print(f"   Energía experimental calculada: {experimental_energy:.6f}")
 
-# 2. CONVERTIR EL RESULTADO EXPERIMENTAL A ENERGÍA
-# a. Convertir la cadena de bits a un número entero
-decimal_value = int(most_probable_bitstring, 2)
+    # --- PASO 3: REPORTE DE COMPARACIÓN ---
+    error_absoluto = abs(exact_energy - experimental_energy)
+    error_porcentual = (error_absoluto / abs(exact_energy)) * 100
 
-# b. Convertir el entero a una fase (el resultado del QPE)
-phase = decimal_value / (2**QPE_QUBITS)
+    print("\n" + "="*55)
+    print("         REPORTE DE ANÁLISIS CUANTITATIVO")
+    print("="*55)
+    print(f"  Energía Teórica (Exacta):      {exact_energy:10.6f}")
+    print(f"  Energía Experimental (Hardware): {experimental_energy:10.6f}")
+    print("-" * 55)
+    print(f"  Error Absoluto:                {error_absoluto:10.6f}")
+    print(f"  Error Porcentual:              {error_porcentual:9.2f}%")
+    print("="*55)
+    
+    # --- PASO 4: ANÁLISIS TEÓRICO INVERSO ---
+    # ¿Qué bitstring deberíamos haber medido en un mundo ideal?
+    expected_phase_corrected = (exact_energy * t_evolution) / (2 * np.pi)
+    # Se mapea de vuelta al rango [0, 1) para encontrar el bitstring.
+    expected_phase_raw = (expected_phase_corrected + 1) % 1
+    expected_decimal = int(round(expected_phase_raw * (2**QPE_QUBITS)))
+    # Se formatea a 4 bits (ej. 7 -> '0111')
+    expected_bitstring = format(expected_decimal, f'0{QPE_QUBITS}b')
 
-# c. Convertir la fase en energía usando la relación directa E = -2 * fase
-# El QPE nos da el valor absoluto de la energía, por lo que lo hacemos negativo
-# para obtener la energía del estado fundamental (ground state).
-experimental_energy = -2 * phase
+    print("\n🔍 Análisis Teórico Inverso:")
+    print(f"   Para la energía exacta E={exact_energy:.4f}, la fase esperada")
+    print(f"   era φ={expected_phase_raw:.4f}, que corresponde al bitstring '{expected_bitstring}'.")
 
-# 3. COMPARAR LOS RESULTADOS Y CALCULAR EL ERROR
-print("\n--- ANÁLISIS CUANTITATIVO DE RESULTADOS ---")
-print(f"Energía Teórica (Exacta):      {exact_energy:.6f}")
-print(f"Energía Experimental (Hardware): {experimental_energy:.6f}")
-print("-" * 42)
-
-# Calcular el error absoluto y porcentual
-absolute_error = np.abs(exact_energy - experimental_energy)
-percentage_error = (absolute_error / np.abs(exact_energy)) * 100
-
-print(f"Error Absoluto:                {absolute_error:.6f}")
-print(f"Error Porcentual:              {percentage_error:.2f}%")
+# --- PUNTO DE ENTRADA DEL SCRIPT ---
+if __name__ == '__main__':
+    main()
