@@ -26,7 +26,7 @@ El repositorio está organizado de la siguiente manera:
 -   `execution_noisy_qpe.py`: Script para ejecutar la simulación **con un modelo de ruido**.
 -   `execution_real_qpe.py`: Script para enviar y ejecutar el experimento en **hardware real** de IBM.
 -   `compare_results.py`: Herramienta de análisis para comparar los resultados de los tres experimentos anteriores.
--   `Imágenes/`: Carpeta donde se guardan todos los gráficos y resultados generados.
+-   `Resultados/`: Carpeta donde se guardan todos los gráficos y resultados generados.
 
 ---
 ## ⚙️ Instalación y Configuración
