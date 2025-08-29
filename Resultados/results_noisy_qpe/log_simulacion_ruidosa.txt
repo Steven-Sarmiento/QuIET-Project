@@ -1,0 +1,32 @@
+--- PASO 1: CONSTRUYENDO MODELO Y CIRCUITO ---
+✅ Sistema Ising de 2 espines inicializado (J=0.9, g=1.3).
+⏱  Tiempo de evolución fijo establecido: t = 1.0000
+✅ Circuito QPE construido: 6 qubits, 7 de profundidad.
+   Energía exacta de referencia: -2.751363
+
+--- PASO 2: CONFIGURANDO SIMULADOR CON RUIDO ---
+   ✅ Sesión iniciada. Usando modelo de ruido de: ibm_brisbane
+
+--- PASO 3: TRANSPILANDO Y EJECUTANDO SIMULACIÓN ---
+   Transpilando el circuito para la arquitectura de 'ibm_brisbane'...
+   Guardando diagrama del circuito transpiliado...
+   Ejecutando circuito en el simulador con ruido...
+✅ Simulación completada con 8192 shots.
+
+--- PASO 4: ANÁLISIS DE RESULTADOS ---
+
+============================================================
+       RESULTADOS DE LA SIMULACIÓN CON RUIDO
+============================================================
+🔹 Energía Exacta (Clásica):          -2.75136330
+🔹 Energía Estimada (QPE Ruidosa):     2.74889357
+🔹 Error Porcentual:                    199.9102%
+============================================================
+
+📈 Resultado Cuántico Detallado:
+   Bitstring más probable: '0111' (p=0.6714)
+   Fase corregida:         0.437500 (fase cruda 0.437500)
+   Error absoluto:         5.50025687
+
+--- PASO 5: GENERANDO Y GUARDANDO HISTOGRAMA ---
+   ✅ Gráficos guardados en: /home/steven-sarmiento/QuIET-Project/Resultados/results_noisy_qpe

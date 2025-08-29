@@ -4,6 +4,13 @@
 # los resultados y realiza un análisis cuantitativo del impacto del ruido.
 # =================================================================
 
+"""
+Este script implementa el algoritmo de Estimación de Fase Cuántica (QPE)
+para un caso simple: estimar la fase de un eigenestado de la compuerta P(theta).
+El circuito se construye, se transpila para un hardware específico de IBM Quantum,
+se ejecuta en un dispositivo cuántico real y finalmente se analizan los resultados.
+"""
+
 # --- 1. LIBRERÍAS ---
 from src.ising_system import IsingSystem
 import matplotlib.pyplot as plt
@@ -12,6 +19,7 @@ from qiskit.visualization import plot_histogram
 from qiskit import transpile
 import numpy as np
 import json
+import os
 
 # --- 2. FUNCIÓN DE ANÁLISIS PARA RESULTADOS REALES ---
 def analyze_real_results(counts, exact_energy, qpe_qubits, t_evolution):
@@ -59,6 +67,11 @@ def main():
     SHOTS = 8192
     BACKEND_NAME = 'ibm_brisbane'
 
+    # --- Se define y crea la carpeta para guardar los resultados ---
+    output_dir = os.path.expanduser("~/QuIET-Project/Resultados/results_real_qpe")
+    os.makedirs(output_dir, exist_ok=True)
+
+
     # --- PASO 1: INICIAR SESIÓN EN IBM QUANTUM ---
     print("--- PASO 1: INICIANDO SESIÓN EN IBM QUANTUM ---")
     try:
@@ -100,9 +113,14 @@ def main():
         
     print("   ✅ ¡Trabajo completado y resultados recibidos!")
 
-    # Se guardan los conteos crudos en un archivo para futura referencia.
-    with open(f"results_real_{job.job_id()}.json", "w") as f:
+        # Se construye la ruta completa para el archivo JSON.
+    json_path = os.path.join(output_dir, f"results_real_{job.job_id()}.json")
+
+    # Se guardan los conteos crudos en la carpeta especificada.
+    with open(json_path, "w") as f:
         json.dump(counts, f, indent=2)
+    print(f"   Resultados crudos guardados en: {json_path}")
+
 
     # --- PASO 5: ANALIZAR RESULTADOS ---
     print("\n--- PASO 5: ANALIZANDO RESULTADOS ---")
@@ -115,14 +133,18 @@ def main():
 
     # --- PASO 6: VISUALIZAR RESULTADOS ---
     print("\n--- PASO 6: GENERANDO HISTOGRAMA FINAL ---")
-    plot_histogram(
+    fig = plot_histogram(
         counts,
         number_to_keep=15, # Mostramos más barras debido al ruido del hardware
         sort='value_desc',
         title=f"Resultados de Hardware Real: '{backend.name}'"
     )
     print("   ✅ Gráfico listo. Mostrando ventana...")
-    plt.show()
+
+    # Se guarda la figura en la carpeta de resultados.
+    hist_path = os.path.join(output_dir, f"Histograma_real_{job.job_id()}.png")
+    fig.savefig(hist_path)
+    print(f"   ✅ Histograma guardado en: {hist_path}")
 
 # --- PUNTO DE ENTRADA DEL SCRIPT ---
 if __name__ == '__main__':

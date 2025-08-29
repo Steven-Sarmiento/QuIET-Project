@@ -4,6 +4,51 @@
 # específico (bitstring) y lo compara con el valor teórico exacto.
 # =================================================================
 
+# =================================================================
+# CÓMO USAR ESTE SCRIPT
+# =================================================================
+
+"""
+Este script es una herramienta de ANÁLISIS POST-MORTEM. No ejecuta
+simulaciones ni se conecta a la red. Su único propósito es tomar un 
+resultado específico (un bitstring) que ya obtuviste de una ejecución 
+en hardware real y analizarlo en profundidad.
+
+Imagina que es un laboratorio forense para tus resultados cuánticos.
+
+-------------------------------------------------------------------
+FLUJO DE TRABAJO TÍPICO:
+-------------------------------------------------------------------
+
+1.  **EJECUTA EL EXPERIMENTO PRINCIPAL:**
+    Primero, ejecuta el script `execution_real_qpe.py` para enviar un
+    trabajo al hardware de IBM y obtener un resultado.
+
+2.  **OBTÉN EL BITSTRING RESULTANTE:**
+    De la salida del script anterior (en la terminal o en el archivo .json),
+    anota el 'Bitstring más probable' que midió el hardware.
+    (Ejemplo: '0111').
+
+3.  **CONFIGURA ESTE SCRIPT:**
+    Abre este archivo (`compare_results.py`) y haz dos cosas:
+    a) Asegúrate de que los PARÁMETROS DEL SISTEMA (N_SPINS, J_COUPLING, 
+       G_FIELD, QPE_QUBITS) coincidan EXACTAMENTE con los del experimento
+       que acabas de ejecutar.
+    b) Cambia el valor de la variable `most_probable_bitstring`
+       por el que anotaste en el paso anterior.
+
+4.  **EJECUTA EL ANÁLISIS:**
+    Guarda los cambios y ejecuta este script desde la terminal:
+    $ python compare_results.py
+
+5.  **INTERPRETA EL REPORTE:**
+    El script te mostrará una comparación directa entre la energía
+    calculada a partir de tu resultado experimental y la energía
+    teórica perfecta. Además, te dirá cuál debería haber sido
+    el bitstring ideal en un mundo sin ruido.
+"""
+
+
 # --- 1. LIBRERÍAS ---
 from src.ising_system import IsingSystem
 import numpy as np
@@ -13,14 +58,14 @@ def main():
     """Flujo de ejecución principal del script de análisis."""
     # --- PARÁMETROS DEL SISTEMA ---
     N_SPINS = 2
-    J_COUPLING = 1.0
-    G_FIELD = 1.0
+    J_COUPLING = 0.9
+    G_FIELD = 1.3
     QPE_QUBITS = 4
 
     # --- RESULTADO EXPERIMENTAL A ANALIZAR ---
     # Este es el valor que obtuviste de la ejecución en hardware real.
     # Cámbialo para analizar diferentes resultados.
-    most_probable_bitstring = '0100' 
+    most_probable_bitstring = '1001' 
 
     # --- PASO 1: INICIALIZAR EL SISTEMA TEÓRICO ---
     # Al crear el modelo, se calculan todos los parámetros teóricos necesarios.

@@ -1,0 +1,24 @@
+--- PASO 1: CALCULANDO VALORES TEÓRICOS DE REFERENCIA ---
+✅ Sistema Ising de 2 espines inicializado (J=0.9, g=1.3).
+⏱  Tiempo de evolución fijo establecido: t = 1.0000
+✅ Circuito QPE construido: 6 qubits, 7 de profundidad.
+   Energía exacta: -2.751363
+   Tiempo de evolución 't' consistente: 1.0000
+
+--- PASO 2: ANALIZANDO EL RESULTADO DEL HARDWARE ---
+   Bitstring medido: '1001' → Fase corregida: -0.4375
+   Energía experimental calculada: -2.748894
+
+=======================================================
+         REPORTE DE ANÁLISIS CUANTITATIVO
+=======================================================
+  Energía Teórica (Exacta):       -2.751363
+  Energía Experimental (Hardware):  -2.748894
+-------------------------------------------------------
+  Error Absoluto:                  0.002470
+  Error Porcentual:                   0.09%
+=======================================================
+
+🔍 Análisis Teórico Inverso:
+   Para la energía exacta E=-2.7514, la fase esperada
+   era φ=0.5621, que corresponde al bitstring '1001'.
