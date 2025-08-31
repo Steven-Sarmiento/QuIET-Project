@@ -1,3 +1,6 @@
+# gitnore
+.gitignore
+
 # Entorno Virtual de Python
 .venv/
 
@@ -10,3 +13,9 @@ __pycache__/
 
 #Carpeta de Visual
 .vscode
+
+# Archivos en revisión
+.Informe/
+.docs/
+.Resultados/
+.README.md
