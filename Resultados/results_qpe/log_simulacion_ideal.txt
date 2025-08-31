@@ -15,18 +15,17 @@
            RESULTADOS DE LA SIMULACIÓN IDEAL
 ============================================================
 🔹 Energía Exacta (Clásica):      -2.751363
-🔹 Energía Estimada (Cuántica):    2.748894
-🔹 Diferencia Absoluta:            5.500257
+🔹 Energía Estimada (Cuántica):   -2.748894
+🔹 Diferencia Absoluta:            0.002470
 ============================================================
 
 📈 Resultado Cuántico Detallado:
-   Bitstring más probable: '0111' (p=0.974)
+   Bitstring más probable: '0111' (p=0.973)
    Fase corregida:         0.4375 (fase cruda 0.4375)
 
 📋 Top 5 resultados medidos:
-   1. '0111' (p=0.974) → E =  2.7489
-   2. '1001' (p=0.026) → E = -2.7489
-   3. '0110' (p=0.000) → E =  2.3562
+   1. '0111' (p=0.973) → E = -2.7489
+   2. '1001' (p=0.027) → E =  2.7489
 
 --- PASO 5: GENERANDO Y GUARDANDO VISUALIZACIONES ---
    ✅ Diagrama del circuito guardado en: /home/steven-sarmiento/QuIET-Project/Resultados/results_qpe/Diagrama_circuito_ideal.png

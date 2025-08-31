@@ -14,11 +14,11 @@
 
 Fuente del Resultado   | Bitstring Medido   | Energía Estimada     | Error (%)
 ----------------------------------------------------------------------
-✅ Simulación Ideal     |  0111              | 2.74889357           | 199.91%
-⛈️ Simulación Ruidosa  |  0111              | 2.74889357           | 199.91%
-🔬 Hardware Real        |  1000              | -3.14159265          | 14.18%
+✅ Simulación Ideal     |  0111              | -2.74889357          |  0.09%
+⛈️ Simulación Ruidosa  |  0111              | -2.74889357          |  0.09%
+🔬 Hardware Real        |  0111              | -2.74889357          |  0.09%
 ======================================================================
 
 🔍 Análisis Teórico Inverso:
    En un mundo ideal, el bitstring más cercano a la energía exacta
-   hubiera sido '1001'.
+   sería '0111'.

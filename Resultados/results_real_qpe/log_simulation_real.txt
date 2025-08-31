@@ -1,0 +1,37 @@
+📁 Los resultados se guardarán en: /home/steven-sarmiento/QuIET-Project/Resultados/results_real_qpe
+
+--- PASO 1: INICIANDO SESIÓN EN IBM QUANTUM ---
+   ✅ Sesión iniciada correctamente.
+
+--- PASO 2: CONSTRUYENDO MODELO Y CIRCUITO QPE ---
+✅ Sistema Ising de 2 espines inicializado (J=0.9, g=1.3).
+⏱  Tiempo de evolución fijo establecido: t = 1.0000
+✅ Circuito QPE construido: 6 qubits, 7 de profundidad.
+   Energía exacta de referencia: -2.751363
+
+--- PASO 3: EJECUTANDO TRABAJO EN 'ibm_brisbane' ---
+   Transpilando circuito para 'ibm_brisbane'...
+   Enviando trabajo con 8192 shots...
+   ✅ Trabajo enviado exitosamente. ID: d2q6catt2ras73bdpm60
+
+--- PASO 4: ESPERANDO RESULTADOS DEL HARDWARE ---
+   (Esto puede tardar varios minutos. Puedes monitorear el trabajo en IBM Quantum)
+   ✅ ¡Trabajo completado y resultados recibidos!
+   Resultados crudos guardados en: /home/steven-sarmiento/QuIET-Project/Resultados/results_real_qpe/results_real_d2q6catt2ras73bdpm60.json
+
+--- PASO 5: ANALIZANDO RESULTADOS ---
+
+============================================================
+         ANÁLISIS CUANTITATIVO DE RESULTADOS REALES
+============================================================
+🔹 Energía Exacta (Clásica):          -2.751363
+🔹 Energía Estimada (Hardware):     -2.748894
+📊 Error Porcentual:                      0.09%
+============================================================
+
+📈 Detalles de la Medición:
+   Bitstring más probable: '0111' (probabilidad 0.106)
+   Error absoluto:         0.002470
+
+--- PASO 6: GENERANDO HISTOGRAMA FINAL ---
+   ✅ Histograma guardado en: /home/steven-sarmiento/QuIET-Project/Resultados/results_real_qpe/Histograma_real_d2q6catt2ras73bdpm60.png

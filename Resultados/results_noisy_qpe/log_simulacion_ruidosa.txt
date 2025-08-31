@@ -1,3 +1,5 @@
+📁 Los resultados se guardarán en: /home/steven-sarmiento/QuIET-Project/Resultados/results_noisy_qpe
+
 --- PASO 1: CONSTRUYENDO MODELO Y CIRCUITO ---
 ✅ Sistema Ising de 2 espines inicializado (J=0.9, g=1.3).
 ⏱  Tiempo de evolución fijo establecido: t = 1.0000
@@ -19,14 +21,14 @@
        RESULTADOS DE LA SIMULACIÓN CON RUIDO
 ============================================================
 🔹 Energía Exacta (Clásica):          -2.75136330
-🔹 Energía Estimada (QPE Ruidosa):     2.74889357
-🔹 Error Porcentual:                    199.9102%
+🔹 Energía Estimada (QPE Ruidosa):    -2.74889357
+🔹 Error Porcentual:                      0.0898%
 ============================================================
 
 📈 Resultado Cuántico Detallado:
-   Bitstring más probable: '0111' (p=0.6714)
+   Bitstring más probable: '0111' (p=0.6567)
    Fase corregida:         0.437500 (fase cruda 0.437500)
-   Error absoluto:         5.50025687
+   Error absoluto:         0.00246973
 
 --- PASO 5: GENERANDO Y GUARDANDO HISTOGRAMA ---
    ✅ Gráficos guardados en: /home/steven-sarmiento/QuIET-Project/Resultados/results_noisy_qpe
