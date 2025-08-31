@@ -2,7 +2,7 @@
 .venv/
 
 # Archivos de caché de Python
-__pycache__/
+.__pycache__/
 *.pyc
 
 # Archivos del sistema operativo
@@ -10,12 +10,3 @@ __pycache__/
 
 #Carpeta de Visual
 .vscode
-
-# Archivos en revisión
-.Informe/
-.docs/
-.Resultados/
-.README.md
-
-# gitignore
-.gitignore
