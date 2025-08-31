@@ -16,3 +16,6 @@ __pycache__/
 .docs/
 .Resultados/
 .README.md
+
+# gitignore
+.gitignore
